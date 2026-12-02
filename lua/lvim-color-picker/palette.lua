@@ -69,14 +69,10 @@ local function swatch_group(hex)
 end
 
 --- Build the palette select items from the live lvim-utils palette: one row per named hex color,
---- `{ label = "name  #hex", icon = swatch, hex, color }`, sorted by name. Empty when lvim-utils is
---- absent.
+--- `{ label = "name  #hex", icon = swatch, hex, color }`, sorted by name.
 ---@return { label: string, icon: string, hl: string, hex: string, color: LvimColor }[]
 function M.items()
-    local ok, c = pcall(require, "lvim-utils.colors")
-    if not ok then
-        return {}
-    end
+    local c = require("lvim-utils.colors")
     local rows = {}
     local function add(name, hex)
         if not is_hex(hex) then

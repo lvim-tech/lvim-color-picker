@@ -17,7 +17,7 @@ local config = require("lvim-color-picker.config")
 local lib = require("lvim-color-picker.lib")
 local surface = require("lvim-ui.surface")
 
-local ok_uc, uc = pcall(require, "lvim-utils.colors")
+local uc = require("lvim-utils.colors")
 
 local M = {}
 
@@ -171,7 +171,7 @@ end
 --- The theme panel background as an RGB color (alpha is composited over it).
 ---@return LvimColor
 local function bg_color()
-    local bg = lib.parse_at((ok_uc and uc.bg) or "#1e1e1e", 0)
+    local bg = lib.parse_at(uc.bg or "#1e1e1e", 0)
     return (bg and bg.color) or { r = 30, g = 30, b = 30 }
 end
 
@@ -563,7 +563,7 @@ end
 local function do_palette(close)
     local items = require("lvim-color-picker.palette").items()
     if #items == 0 then
-        vim.notify("lvim-color-picker: no lvim-utils palette available", vim.log.levels.WARN)
+        vim.notify("lvim-color-picker: the palette is empty", vim.log.levels.WARN)
         return
     end
     local buf, win, span, output = st.src_buf, st.src_win, st.span, st.output
