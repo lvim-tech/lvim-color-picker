@@ -32,7 +32,7 @@ function M.check()
     if ok_utils and ok_hl and type(hl.bind) == "function" then
         health.ok("lvim-utils found (panel accents + live palette for `p`)")
     else
-        health.warn("lvim-utils not found — panel accents link to Normal, the `p` palette is empty")
+        health.error("lvim-utils not found — required (panel accents, live palette); the plugin cannot load")
     end
 
     local hlc = config.highlighter
